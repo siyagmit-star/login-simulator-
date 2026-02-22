@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fake Google Login Simulator (Game)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      width: 320px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 13px;
+      color: #555;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1558b0;
+    }
+    .points {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .warning {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #a00;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Google Login Simulator</h1>
+    <p>Welcome.</p>
+
+    <input id="email" type="text" placeholder="Email" />
+    <input id="password" type="password" placeholder="Password" />
+
+    <button onclick="login()">Log In</button>
+
+    <div class="points" id="points">Points: 0</div>
+    <div id="log" style="margin-top:10px;font-size:12px;color:#333;word-break:break-all;"></div>
+    <hr style="margin:12px 0;" />
+    <div id="admin" style="text-align:left;">
+      <strong>Admin Panel (game)</strong><br />
+      <input id="adminPass" type="password" placeholder="Admin password" />
+      <button onclick="toggleAdmin()">View Player Answers</button>
+      <div id="adminLog" style="display:none;margin-top:8px;font-size:11px;max-height:120px;overflow:auto;border:1px solid #ddd;padding:6px;"></div>
+    </div>
+    <div class="warning">No data is saved. This is only a simulator.</div>
+  </div>
+
+  <script>
+  let score = 0;
+  const allEntries = [];
+
+  function login() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    if (email && password) {
+      const earned = Math.floor(Math.random() * 10) + 1;
+      score += earned;
+
+      document.getElementById('points').textContent = `Points: ${score}`;
+      document.getElementById('log').innerHTML =
+        `<strong>Last entry:</strong><br>Email: ${email}<br>Password: ${password}`;
+
+      allEntries.push({
+        email: email,
+        password: password,
+        points: earned,
+        time: new Date().toLocaleTimeString()
+      });
+
+      alert(`Login successful! +${earned} points`);
+      document.getElementById('password').value = '';
+    } else {
+      alert('Enter email and password');
+    }
+  }
+
+  function toggleAdmin() {
+    const pass = document.getElementById('adminPass').value;
+    const adminLog = document.getElementById('adminLog');
+
+    if (pass !== 'Fmaj4') {
+      alert('Wrong admin password');
+      return;
+    }
+
+    adminLog.style.display =
+      adminLog.style.display === 'none' ? 'block' : 'none';
+
+    adminLog.innerHTML = allEntries.length
+      ? allEntries.map((e, i) =>
+          `${i + 1}. [${e.time}] Email: ${e.email} | Password: ${e.password} | +${e.points} pts`
+        ).join('<br>')
+      : 'No player answers yet.';
+  }
+</script>
+
+</body>
+</html>
